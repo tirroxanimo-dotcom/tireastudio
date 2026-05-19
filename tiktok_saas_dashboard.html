@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/Acer/Desktop/platforma%20tiktok/tiktok_saas_dashboard.html -->
+<html lang="ro"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TireaStudio — TikTok Video Platform</title>
+<link href="./tiktok_saas_dashboard_files/css2" rel="stylesheet">
+<style>
+:root {
+  /* Aluminum palette */
+  --al-dark:    #1a1c1e;
+  --al-mid:     #232629;
+  --al-surface: #2c2f33;
+  --al-raised:  #34383d;
+  --al-edge:    #3e4349;
+  --al-shine:   #4e545c;
+  --al-light:   #6b737d;
+  --al-pale:    #8c959f;
+  --al-frost:   #b0b8c2;
+  --al-white:   #d8dde3;
+
+  /* Accents */
+  --accent:     #c8d0da;   /* frosted aluminium highlight */
+  --accent-glow:#e8edf2;
+  --active:     #a8b4c0;
+  --danger:     #c0504a;
+  --success:    #5a9e72;
+  --warn:       #b08040;
+
+  /* Borders */
+  --b1: rgba(255,255,255,0.06);
+  --b2: rgba(255,255,255,0.11);
+  --b3: rgba(255,255,255,0.18);
+
+  --r: 12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+  background:var(--al-dark);
+  color:var(--al-white);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  min-height:100vh;
+}
+
+/* aluminium texture via repeating gradient */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.012) 2px,
+      rgba(255,255,255,0.012) 4px
+    );
+  pointer-events:none;
+  z-index:0;
+}
+
+h1,h2,h3,.syne{font-family:'Syne',sans-serif;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--al-dark);}
+::-webkit-scrollbar-thumb{background:var(--al-edge);border-radius:2px;}
+
+/* ─── LAYOUT ──────────────────────────────────── */
+.shell{display:flex;min-height:100vh;position:relative;z-index:1;}
+
+/* ─── SIDEBAR ─────────────────────────────────── */
+.sidebar{
+  width:210px;flex-shrink:0;
+  background:linear-gradient(180deg, var(--al-mid) 0%, var(--al-dark) 100%);
+  border-right:1px solid var(--b2);
+  position:fixed;top:0;left:0;height:100vh;
+  display:flex;flex-direction:column;
+  z-index:100;
+}
+
+/* top shine line */
+.sidebar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--al-shine),transparent);
+}
+
+.logo-area{padding:22px 18px 18px;border-bottom:1px solid var(--b1);}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(145deg,var(--al-shine) 0%,var(--al-edge) 50%,var(--al-raised) 100%);
+  border:1px solid var(--b3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 6px rgba(0,0,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:12px;
+  color:var(--al-white);letter-spacing:-0.5px;
+}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--al-white);}
+.logo-text span{color:var(--al-frost);}
+.version{margin-top:8px;font-size:10px;color:var(--al-light);letter-spacing:0.5px;}
+
+.nav{padding:14px 10px;flex:1;}
+.nav-group{font-size:10px;color:var(--al-light);letter-spacing:1px;text-transform:uppercase;padding:0 8px;margin:14px 0 5px;}
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:8px;
+  cursor:pointer;color:var(--al-pale);font-size:13px;
+  transition:all 0.15s;margin-bottom:1px;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:var(--al-surface);color:var(--al-white);}
+.nav-item.active{
+  background:linear-gradient(135deg,var(--al-raised),var(--al-surface));
+  border:1px solid var(--b2);
+  color:var(--al-white);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;}
+
+.sidebar-footer{
+  padding:14px 16px;
+  border-top:1px solid var(--b1);
+  background:rgba(0,0,0,0.15);
+}
+.user-row{display:flex;align-items:center;gap:10px;}
+.avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--al-shine),var(--al-edge));
+  border:1px solid var(--b3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:11px;
+  color:var(--al-white);flex-shrink:0;
+}
+.user-name{font-size:13px;font-weight:500;color:var(--al-white);}
+.user-role{font-size:10px;color:var(--al-light);}
+
+/* ─── MAIN ────────────────────────────────────── */
+.main{margin-left:210px;flex:1;}
+
+/* ─── TOPBAR ──────────────────────────────────── */
+.topbar{
+  height:56px;
+  background:linear-gradient(180deg,var(--al-mid) 0%,rgba(26,28,30,0.95) 100%);
+  border-bottom:1px solid var(--b2);
+  display:flex;align-items:center;padding:0 24px;gap:14px;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(255,255,255,0.04);
+}
+.topbar-title{font-family:'Syne',sans-serif;font-weight:600;font-size:15px;flex:1;color:var(--al-white);}
+
+/* ─── BUTTONS ─────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:8px;
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:600;
+  cursor:pointer;border:none;transition:all 0.15s;
+  letter-spacing:0.2px;
+}
+
+/* Primary — aluminium mat lucios */
+.btn-primary{
+  background:linear-gradient(145deg,var(--al-frost) 0%,var(--al-pale) 40%,var(--al-light) 100%);
+  color:var(--al-dark);
+  border:1px solid var(--b3);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -1px 0 rgba(0,0,0,0.25),
+    0 2px 6px rgba(0,0,0,0.4);
+}
+.btn-primary:hover{
+  background:linear-gradient(145deg,var(--al-white) 0%,var(--al-frost) 40%,var(--al-pale) 100%);
+  transform:translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    0 4px 10px rgba(0,0,0,0.5);
+}
+.btn-primary:active{transform:translateY(0);box-shadow:inset 0 2px 4px rgba(0,0,0,0.3);}
+
+/* Ghost */
+.btn-ghost{
+  background:linear-gradient(145deg,var(--al-surface),var(--al-raised));
+  color:var(--al-frost);
+  border:1px solid var(--b2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.btn-ghost:hover{background:linear-gradient(145deg,var(--al-raised),var(--al-edge));color:var(--al-white);}
+
+/* Danger */
+.btn-danger{
+  background:linear-gradient(145deg,#7a3030,#5a2222);
+  color:#f0a0a0;border:1px solid rgba(192,80,74,0.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ─── CARDS ───────────────────────────────────── */
+.card{
+  background:linear-gradient(145deg,var(--al-surface) 0%,var(--al-mid) 100%);
+  border:1px solid var(--b2);
+  border-radius:var(--r);
+  padding:18px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 8px rgba(0,0,0,0.3);
+  position:relative;overflow:hidden;
+}
+/* top edge highlight */
+.card::before{
+  content:'';position:absolute;top:0;left:20px;right:20px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+}
+
+/* Stat card */
+.stat-card{padding:18px 20px;}
+.stat-label{font-size:10px;color:var(--al-light);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;}
+.stat-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--al-white);letter-spacing:-0.5px;margin-bottom:4px;}
+.stat-sub{font-size:11px;color:var(--al-pale);}
+
+/* ─── INPUTS ──────────────────────────────────── */
+.form-label{font-size:10px;color:var(--al-light);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;display:block;}
+.form-input{
+  width:100%;
+  background:linear-gradient(180deg,var(--al-dark) 0%,var(--al-mid) 100%);
+  border:1px solid var(--b2);
+  border-radius:8px;padding:9px 13px;
+  color:var(--al-white);
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;transition:border-color 0.2s;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.3);
+}
+.form-input:focus{border-color:var(--b3);box-shadow:inset 0 2px 4px rgba(0,0,0,0.3),0 0 0 2px rgba(200,208,218,0.08);}
+.form-input::placeholder{color:var(--al-light);}
+
+/* ─── BRAND OPTIONS ───────────────────────────── */
+.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.brand-opt{
+  padding:10px 12px;border-radius:9px;
+  border:1px solid var(--b1);cursor:pointer;
+  transition:all 0.15s;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(145deg,var(--al-mid),var(--al-dark));
+}
+.brand-opt:hover{border-color:var(--b2);background:linear-gradient(145deg,var(--al-surface),var(--al-mid));}
+.brand-opt.sel{
+  border-color:var(--b3);
+  background:linear-gradient(145deg,var(--al-raised),var(--al-surface));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.brand-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.brand-opt-name{font-size:12px;font-weight:500;color:var(--al-white);}
+.brand-opt-sub{font-size:10px;color:var(--al-pale);margin-top:1px;}
+
+/* ─── STATUS DOTS ─────────────────────────────── */
+.dot{width:7px;height:7px;border-radius:50%;}
+.dot-ok{background:var(--success);box-shadow:0 0 5px var(--success);}
+.dot-run{background:var(--warn);box-shadow:0 0 5px var(--warn);animation:blink 1.4s ease-in-out infinite;}
+.dot-err{background:var(--danger);}
+.dot-wait{background:var(--al-edge);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+/* ─── STEPS ───────────────────────────────────── */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step-item{display:flex;gap:12px;padding:10px 0;position:relative;}
+.step-item:not(:last-child)::after{
+  content:'';position:absolute;left:11px;top:34px;bottom:-2px;
+  width:1px;background:var(--b1);
+}
+.sc{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(145deg,var(--al-surface),var(--al-mid));
+  border:1px solid var(--b2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;color:var(--al-pale);z-index:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.sc-done{background:linear-gradient(145deg,#2a4a38,#1e3428);border-color:rgba(90,158,114,0.3);color:var(--success);}
+.sc-active{background:linear-gradient(145deg,var(--al-raised),var(--al-surface));border-color:var(--b3);color:var(--al-white);animation:blink 1.4s ease-in-out infinite;}
+.step-name{font-size:12px;font-weight:500;color:var(--al-white);}
+.step-desc{font-size:11px;color:var(--al-pale);margin-top:2px;}
+
+/* ─── PROGRESS BAR ────────────────────────────── */
+.prog-track{height:3px;background:var(--al-surface);border-radius:2px;overflow:hidden;border:1px solid var(--b1);}
+.prog-fill{
+  height:100%;width:0%;border-radius:2px;
+  background:linear-gradient(90deg,var(--al-pale),var(--al-frost));
+  transition:width 0.7s ease;
+  box-shadow:0 0 6px rgba(200,208,218,0.3);
+}
+
+/* ─── TIKTOK MOCK ─────────────────────────────── */
+.tk-phone{
+  width:138px;height:244px;
+  background:#000;border-radius:22px;
+  border:2px solid var(--al-edge);
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 8px 32px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.tk-bg{position:absolute;inset:0;background:linear-gradient(180deg,#080818 0%,#101030 50%,#080818 100%);}
+.tk-product{
+  position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  width:86px;height:86px;
+  background:linear-gradient(145deg,var(--al-surface),var(--al-mid));
+  border-radius:10px;border:1px solid var(--b2);
+  display:flex;align-items:center;justify-content:center;
+}
+.tk-overlay{
+  position:absolute;bottom:0;left:0;right:0;height:106px;
+  background:linear-gradient(0deg,rgba(0,0,0,0.94) 0%,transparent 100%);
+  padding:10px 9px 12px;
+}
+.tk-hook{font-size:9.5px;color:#fff;font-weight:600;text-align:center;line-height:1.4;margin-bottom:5px;}
+.tk-cta{font-size:8.5px;color:var(--al-frost);font-weight:600;text-align:center;line-height:1.4;}
+.tk-bar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:38px;height:3px;background:rgba(255,255,255,0.25);border-radius:2px;}
+
+/* ─── TABLE ───────────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{
+  text-align:left;font-size:10px;color:var(--al-light);
+  text-transform:uppercase;letter-spacing:0.8px;
+  padding:0 0 10px;font-weight:400;
+  border-bottom:1px solid var(--b1);
+}
+.tbl td{padding:11px 0;border-bottom:1px solid var(--b1);vertical-align:middle;font-size:13px;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl-url{color:var(--al-white);max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tbl-site{font-size:11px;color:var(--al-pale);margin-top:2px;}
+.tbl-mono{font-variant-numeric:tabular-nums;font-size:12px;color:var(--al-pale);}
+
+/* brand pill */
+.bp{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500;border:1px solid;}
+.bp-tech{background:rgba(100,160,200,0.08);color:#90c0e0;border-color:rgba(100,160,200,0.15);}
+.bp-bebe{background:rgba(200,130,160,0.08);color:#e0a0b8;border-color:rgba(200,130,160,0.15);}
+.bp-moda{background:rgba(180,150,110,0.08);color:#d0b888;border-color:rgba(180,150,110,0.15);}
+.bp-gen{background:rgba(140,150,160,0.08);color:var(--al-pale);border-color:var(--b1);}
+
+/* ─── LOG ─────────────────────────────────────── */
+.log{
+  background:var(--al-dark);
+  border:1px solid var(--b1);border-radius:8px;
+  padding:12px;font-family:monospace;font-size:11px;line-height:1.9;
+  max-height:170px;overflow-y:auto;
+}
+.log-t{color:var(--al-light);}
+.log-ok{color:var(--success);}
+.log-i{color:var(--al-frost);}
+.log-w{color:var(--warn);}
+.log-r{color:var(--al-pale);}
+
+/* ─── API ITEMS ───────────────────────────────── */
+.api-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 13px;
+  background:linear-gradient(145deg,var(--al-dark),var(--al-mid));
+  border:1px solid var(--b1);border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.api-icon{width:30px;height:30px;border-radius:7px;background:linear-gradient(145deg,var(--al-surface),var(--al-raised));border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.api-name{font-size:13px;font-weight:500;color:var(--al-white);flex:1;}
+.api-detail{font-size:10px;color:var(--al-pale);margin-top:1px;}
+.api-badge{font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;}
+.ab-ok{background:rgba(90,158,114,0.1);color:var(--success);border:1px solid rgba(90,158,114,0.2);}
+.ab-free{background:rgba(140,150,160,0.1);color:var(--al-pale);border:1px solid var(--b1);}
+
+/* ─── SECTION HEADER ──────────────────────────── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--al-white);}
+.sec-link{font-size:12px;color:var(--al-pale);cursor:pointer;transition:color 0.15s;}
+.sec-link:hover{color:var(--al-frost);}
+
+/* ─── GRIDS ───────────────────────────────────── */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g-main{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start;}
+
+/* ─── BRAND CARDS ─────────────────────────────── */
+.bc{
+  background:linear-gradient(145deg,var(--al-surface) 0%,var(--al-mid) 100%);
+  border:1px solid var(--b2);border-radius:var(--r);padding:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+  transition:all 0.2s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.bc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.bc-t::after{background:linear-gradient(90deg,#608090,transparent);}
+.bc-b::after{background:linear-gradient(90deg,#906080,transparent);}
+.bc-m::after{background:linear-gradient(90deg,#908060,transparent);}
+.bc-g::after{background:linear-gradient(90deg,var(--al-shine),transparent);}
+.bc:hover{border-color:var(--b3);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 4px 12px rgba(0,0,0,0.3);}
+.bc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--al-white);margin-bottom:2px;}
+.bc-full{font-size:11px;color:var(--al-pale);margin-bottom:12px;}
+.bc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.bc-k{font-size:10px;color:var(--al-light);text-transform:uppercase;letter-spacing:0.5px;}
+.bc-v{font-size:11px;color:var(--al-frost);}
+.swatches{display:flex;gap:4px;}
+.swatch{width:14px;height:14px;border-radius:3px;border:1px solid var(--b2);}
+.bc-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--al-white);margin-top:10px;}
+.bc-sub{font-size:10px;color:var(--al-pale);margin-top:1px;}
+
+/* mini bars */
+.bars{display:flex;align-items:flex-end;gap:2px;height:28px;margin-top:8px;}
+.bar{border-radius:2px 2px 0 0;flex:1;background:rgba(200,208,218,0.15);}
+.bar.hi{background:rgba(200,208,218,0.35);}
+
+/* ─── PAGE CONTENT ────────────────────────────── */
+.content{padding:24px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* ─── EMPTY STATE ─────────────────────────────── */
+.empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 24px;text-align:center;gap:12px;
+}
+.empty-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(145deg,var(--al-surface),var(--al-mid));
+  border:1px solid var(--b2);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.empty-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--al-white);}
+.empty-sub{font-size:12px;color:var(--al-pale);max-width:240px;line-height:1.6;}
+
+/* ─── SEPARATOR ───────────────────────────────── */
+.sep{height:1px;background:var(--b1);margin:16px 0;}
+
+/* animations */
+@keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.stat-card{animation:fadein 0.35s ease both;}
+.stat-card:nth-child(1){animation-delay:0.04s;}
+.stat-card:nth-child(2){animation-delay:0.08s;}
+.stat-card:nth-child(3){animation-delay:0.12s;}
+.stat-card:nth-child(4){animation-delay:0.16s;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ══════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="logo-area">
+    <div class="logo">
+      <div class="logo-mark">TS</div>
+      <div class="logo-text">Tirea<span>Studio</span></div>
+    </div>
+    <div class="version">TikTok Video Generator</div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-group">Principal</div>
+    <div class="nav-item" onclick="showPage(&#39;dashboard&#39;,this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+      Dashboard
+    </div>
+    <div class="nav-item active" onclick="showPage(&#39;conversie&#39;,this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l5 5-5 5"></path><path d="M4 4v7a4 4 0 004 4h12"></path></svg>
+      Conversie URL
+    </div>
+    <div class="nav-item" onclick="showPage(&#39;joburi&#39;,this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+      Joburi
+    </div>
+
+    <div class="nav-group">Configurare</div>
+    <div class="nav-item" onclick="showPage(&#39;branduri&#39;,this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+      Branduri
+    </div>
+    <div class="nav-item" onclick="showPage(&#39;servicii&#39;,this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"></path></svg>
+      Servicii &amp; API
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-row">
+      <div class="avatar">T</div>
+      <div>
+        <div class="user-name">Tirea</div>
+        <div class="user-role">Hetzner VPS · Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═════════════════════════════════════ -->
+<main class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-title" id="page-title">Conversie URL → Video TikTok</div>
+  <button class="btn btn-ghost" onclick="showPage(&#39;branduri&#39;,null)" style="font-size:11px;">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+    Branduri
+  </button>
+  <button class="btn btn-primary" onclick="showPage(&#39;conversie&#39;,null)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    Video nou
+  </button>
+</div>
+
+<!-- ═══ PAGE: DASHBOARD ══════════════════════════ -->
+<div id="page-dashboard" class="page content">
+
+  <div class="g4" style="margin-bottom:20px;">
+    <div class="card stat-card">
+      <div class="stat-label">Videoclipuri generate</div>
+      <div class="stat-val" id="stat-total">0</div>
+      <div class="stat-sub">Niciun video încă — generează primul</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Branduri configurate</div>
+      <div class="stat-val">0</div>
+      <div class="stat-sub">Adaugă un brand pentru a începe</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Timp mediu / video</div>
+      <div class="stat-val">—</div>
+      <div class="stat-sub">Date disponibile după primul job</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Cost API lunar</div>
+      <div class="stat-val">0 €</div>
+      <div class="stat-sub">Edge TTS + Ollama = gratuit</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec-head"><div class="sec-title">Joburi recente</div><div class="sec-link" onclick="showPage(&#39;joburi&#39;,null)">Vezi toate →</div></div>
+      <div class="empty">
+        <div class="empty-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--al-pale)"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+        </div>
+        <div class="empty-title">Niciun job încă</div>
+        <div class="empty-sub">Primul video se va afișa aici după ce rulezi o conversie URL.</div>
+        <button class="btn btn-primary" style="margin-top:4px;" onclick="showPage(&#39;conversie&#39;,null)">Încearcă acum</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><div class="sec-title">Status servicii</div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="api-item">
+          <div class="api-icon">🤖</div>
+          <div><div class="api-name">Ollama — Llama 3.2</div><div class="api-detail">localhost:11434 · model local · gratuit</div></div>
+          <div class="api-badge ab-free">Neconfigurat</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🎤</div>
+          <div><div class="api-name">Edge TTS</div><div class="api-detail">ro-RO-AlinaNeural / EmilNeural</div></div>
+          <div class="api-badge ab-ok">Gratuit</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🎬</div>
+          <div><div class="api-name">MoviePy + Pillow</div><div class="api-detail">Render local 1080×1920 · libx264</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🌐</div>
+          <div><div class="api-name">Web Scraper</div><div class="api-detail">BeautifulSoup · requests</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center;font-size:11px;" onclick="showPage(&#39;servicii&#39;,null)">Configurează serviciile →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: CONVERSIE ══════════════════════════ -->
+<div id="page-conversie" class="page content active">
+  <div class="g-main">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:18px;">
+          <div class="sec-title" style="font-size:15px;">Conversie URL → Video TikTok</div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="form-label">URL Produs</label>
+          <input class="form-input" type="text" id="url-field" placeholder="https://emag.ro/produs/...">
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="form-label">Brand</label>
+          <div class="brand-grid">
+            <div class="brand-opt sel" onclick="selBrand(this,&#39;tech&#39;,&#39;#608090&#39;,&#39;Emil Neural&#39;)">
+              <div class="brand-dot" style="background:#608090;"></div>
+              <div><div class="brand-opt-name">tech_gadgets</div><div class="brand-opt-sub">TechDeal Romania</div></div>
+            </div>
+            <div class="brand-opt" onclick="selBrand(this,&#39;bebe&#39;,&#39;#906080&#39;,&#39;Alina Neural&#39;)">
+              <div class="brand-dot" style="background:#906080;"></div>
+              <div><div class="brand-opt-name">bebe_ro</div><div class="brand-opt-sub">BabyShop Romania</div></div>
+            </div>
+            <div class="brand-opt" onclick="selBrand(this,&#39;moda&#39;,&#39;#908060&#39;,&#39;Alina Neural&#39;)">
+              <div class="brand-dot" style="background:#908060;"></div>
+              <div><div class="brand-opt-name">moda_feminin</div><div class="brand-opt-sub">Moda Elegantă</div></div>
+            </div>
+            <div class="brand-opt" onclick="selBrand(this,&#39;gen&#39;,&#39;var(--al-shine)&#39;,&#39;Alina Neural&#39;)">
+              <div class="brand-dot" style="background:var(--al-shine);"></div>
+              <div><div class="brand-opt-name">generic</div><div class="brand-opt-sub">Generic Brand</div></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;" onclick="ruleaza()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Rulează conversie
+        </button>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="card" id="prog-card" style="display:none;">
+        <div class="sec-title" style="margin-bottom:14px;">Progres</div>
+        <div class="steps">
+          <div class="step-item"><div class="sc sc-wait" id="sc1">1</div><div><div class="step-name">Web Scraper</div><div class="step-desc">Extrag titlu, preț și imagine</div></div></div>
+          <div class="step-item"><div class="sc sc-wait" id="sc2">2</div><div><div class="step-name">Ollama — Generez script</div><div class="step-desc">Hook + CTA în română cu Llama 3.2</div></div></div>
+          <div class="step-item"><div class="sc sc-wait" id="sc3">3</div><div><div class="step-name">Edge TTS — Voce</div><div class="step-desc">Sintetizez audio gratuit, fără API key</div></div></div>
+          <div class="step-item"><div class="sc sc-wait" id="sc4">4</div><div><div class="step-name">MoviePy — Render</div><div class="step-desc">Export MP4 1080×1920 · libx264</div></div></div>
+        </div>
+        <div class="prog-track" style="margin-top:14px;"><div class="prog-fill" id="prog-fill"></div></div>
+        <div id="prog-lbl" style="font-size:11px;color:var(--al-pale);margin-top:6px;">Pregătit...</div>
+      </div>
+
+    </div>
+
+    <!-- TIKTOK PREVIEW -->
+    <div style="position:sticky;top:70px;">
+      <div class="card" style="text-align:center;">
+        <div class="sec-title" style="text-align:left;margin-bottom:14px;">Preview TikTok</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <div class="tk-phone">
+            <div class="tk-bg"></div>
+            <div class="tk-product">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--al-edge)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div class="tk-overlay">
+              <div class="tk-hook" id="tk-hook">Introdu un URL și selectează un brand</div>
+              <div class="tk-cta" id="tk-cta">Preview-ul va apărea aici</div>
+            </div>
+            <div class="tk-bar"></div>
+          </div>
+          <div style="font-size:11px;color:var(--al-pale);">1080 × 1920 px · 9:16</div>
+          <div style="font-size:10px;color:var(--al-light);" id="tk-info">Niciun brand selectat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: JOBURI ═════════════════════════════ -->
+<div id="page-joburi" class="page content">
+  <div class="card">
+    <div class="sec-head"><div class="sec-title">Toate joburile</div></div>
+    <div class="empty">
+      <div class="empty-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" color="var(--al-pale)"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      </div>
+      <div class="empty-title">Niciun job rulat încă</div>
+      <div class="empty-sub">Joburile vor apărea aici după ce rulezi prima conversie URL.</div>
+      <button class="btn btn-primary" style="margin-top:4px;" onclick="showPage(&#39;conversie&#39;,null)">Creează primul video</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: BRANDURI ═══════════════════════════ -->
+<div id="page-branduri" class="page content">
+  <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-family:&#39;Syne&#39;,sans-serif;font-size:15px;font-weight:600;color:var(--al-white);">Branduri configurate</div>
+      <div style="font-size:11px;color:var(--al-pale);margin-top:3px;">Definite în <code style="font-size:11px;color:var(--al-frost);">branduri.json</code> sau direct în <code style="font-size:11px;color:var(--al-frost);">main.py</code></div>
+    </div>
+    <button class="btn btn-ghost" style="font-size:11px;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Brand nou
+    </button>
+  </div>
+
+  <div class="g4">
+    <div class="bc bc-t">
+      <div class="bc-name">tech_gadgets</div>
+      <div class="bc-full">TechDeal Romania</div>
+      <div class="bc-row"><span class="bc-k">Voce</span><span class="bc-v">ro-RO-EmilNeural</span></div>
+      <div class="bc-row"><span class="bc-k">Model AI</span><span class="bc-v">llama3.2</span></div>
+      <div class="bc-row"><span class="bc-k">Ton</span><span class="bc-v" style="font-size:10px;text-align:right;">Energic, dinamic, tech</span></div>
+      <div class="bc-row"><span class="bc-k">Output</span><span class="bc-v">output/tech_gadgets/</span></div>
+      <div class="bc-row"><span class="bc-k">Culori</span><div class="swatches"><div class="swatch" style="background:#05050f;" title="Fundal"></div><div class="swatch" style="background:#90c0d8;" title="Hook"></div><div class="swatch" style="background:#d8b848;" title="CTA"></div></div></div>
+      <div class="bars"><div class="bar" style="height:40%"></div><div class="bar" style="height:60%"></div><div class="bar hi" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar hi" style="height:90%"></div><div class="bar" style="height:65%"></div><div class="bar hi" style="height:100%"></div></div>
+      <div class="bc-num">0</div><div class="bc-sub">videoclipuri generate</div>
+    </div>
+    <div class="bc bc-b">
+      <div class="bc-name">bebe_ro</div>
+      <div class="bc-full">BabyShop Romania</div>
+      <div class="bc-row"><span class="bc-k">Voce</span><span class="bc-v">ro-RO-AlinaNeural</span></div>
+      <div class="bc-row"><span class="bc-k">Model AI</span><span class="bc-v">llama3.2</span></div>
+      <div class="bc-row"><span class="bc-k">Ton</span><span class="bc-v" style="font-size:10px;text-align:right;">Emotiv, cald, matern</span></div>
+      <div class="bc-row"><span class="bc-k">Output</span><span class="bc-v">output/bebe_ro/</span></div>
+      <div class="bc-row"><span class="bc-k">Culori</span><div class="swatches"><div class="swatch" style="background:#14121e;" title="Fundal"></div><div class="swatch" style="background:#d8b8c8;" title="Hook"></div><div class="swatch" style="background:#c890a8;" title="CTA"></div></div></div>
+      <div class="bars"><div class="bar" style="height:50%"></div><div class="bar hi" style="height:70%"></div><div class="bar" style="height:40%"></div><div class="bar hi" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar hi" style="height:75%"></div><div class="bar" style="height:60%"></div></div>
+      <div class="bc-num">0</div><div class="bc-sub">videoclipuri generate</div>
+    </div>
+    <div class="bc bc-m">
+      <div class="bc-name">moda_feminin</div>
+      <div class="bc-full">Moda Elegantă</div>
+      <div class="bc-row"><span class="bc-k">Voce</span><span class="bc-v">ro-RO-AlinaNeural</span></div>
+      <div class="bc-row"><span class="bc-k">Model AI</span><span class="bc-v">llama3.2</span></div>
+      <div class="bc-row"><span class="bc-k">Ton</span><span class="bc-v" style="font-size:10px;text-align:right;">Elegant, aspirational</span></div>
+      <div class="bc-row"><span class="bc-k">Output</span><span class="bc-v">output/moda_feminin/</span></div>
+      <div class="bc-row"><span class="bc-k">Culori</span><div class="swatches"><div class="swatch" style="background:#12090f;" title="Fundal"></div><div class="swatch" style="background:#d8c8b0;" title="Hook"></div><div class="swatch" style="background:#c8a870;" title="CTA"></div></div></div>
+      <div class="bars"><div class="bar" style="height:30%"></div><div class="bar hi" style="height:55%"></div><div class="bar" style="height:40%"></div><div class="bar hi" style="height:65%"></div><div class="bar" style="height:45%"></div><div class="bar hi" style="height:70%"></div><div class="bar" style="height:50%"></div></div>
+      <div class="bc-num">0</div><div class="bc-sub">videoclipuri generate</div>
+    </div>
+    <div class="bc bc-g">
+      <div class="bc-name">generic</div>
+      <div class="bc-full">Generic Brand</div>
+      <div class="bc-row"><span class="bc-k">Voce</span><span class="bc-v">ro-RO-AlinaNeural</span></div>
+      <div class="bc-row"><span class="bc-k">Model AI</span><span class="bc-v">llama3.2</span></div>
+      <div class="bc-row"><span class="bc-k">Ton</span><span class="bc-v" style="font-size:10px;text-align:right;">Profesionist, neutru</span></div>
+      <div class="bc-row"><span class="bc-k">Output</span><span class="bc-v">output/generic/</span></div>
+      <div class="bc-row"><span class="bc-k">Culori</span><div class="swatches"><div class="swatch" style="background:#0f0f19;" title="Fundal"></div><div class="swatch" style="background:#d8dde3;" title="Hook"></div><div class="swatch" style="background:#c8c060;" title="CTA"></div></div></div>
+      <div class="bars"><div class="bar" style="height:20%"></div><div class="bar" style="height:30%"></div><div class="bar hi" style="height:40%"></div><div class="bar" style="height:25%"></div><div class="bar hi" style="height:35%"></div><div class="bar" style="height:20%"></div><div class="bar hi" style="height:30%"></div></div>
+      <div class="bc-num">0</div><div class="bc-sub">videoclipuri generate</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: SERVICII ═══════════════════════════ -->
+<div id="page-servicii" class="page content">
+  <div class="g2">
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:16px;">Servicii instalate pe server</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="api-item">
+          <div class="api-icon">🤖</div>
+          <div><div class="api-name">Ollama + Llama 3.2</div><div class="api-detail">curl -fsSL https://ollama.com/install.sh | sh</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🎤</div>
+          <div><div class="api-name">edge-tts</div><div class="api-detail">pip install edge-tts</div></div>
+          <div class="api-badge ab-ok">Gratuit</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🎬</div>
+          <div><div class="api-name">MoviePy</div><div class="api-detail">pip install moviepy Pillow mutagen</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🔧</div>
+          <div><div class="api-name">FFmpeg</div><div class="api-detail">sudo apt install ffmpeg -y</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+        <div class="api-item">
+          <div class="api-icon">🌐</div>
+          <div><div class="api-name">Scraper deps</div><div class="api-detail">pip install requests beautifulsoup4 lxml</div></div>
+          <div class="api-badge ab-free">Neinstalat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:16px;">Comandă rapidă instalare completă</div>
+      <div class="log" style="max-height:none;line-height:2;">
+        <div style="color:var(--al-pale);"># Pe serverul Hetzner (Ubuntu 22.04)</div>
+        <div style="color:var(--al-frost);">sudo apt update &amp;&amp; sudo apt install python3-pip ffmpeg -y</div>
+        <div style="color:var(--al-frost);">pip3 install -r requirements.txt</div>
+        <div style="color:var(--al-pale);margin-top:8px;"># Ollama + model</div>
+        <div style="color:var(--al-frost);">curl -fsSL https://ollama.com/install.sh | sh</div>
+        <div style="color:var(--al-frost);">ollama pull llama3.2</div>
+        <div style="color:var(--al-pale);margin-top:8px;"># Test</div>
+        <div style="color:var(--al-frost);">python3 main.py --list-brands</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+const pages = {
+  dashboard:'Dashboard',
+  conversie:'Conversie URL → Video TikTok',
+  joburi:'Joburi',
+  branduri:'Branduri',
+  servicii:'Servicii & API'
+};
+
+function showPage(id, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.getElementById('page-title').textContent = pages[id] || id;
+  if(navEl) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    navEl.classList.add('active');
+  }
+}
+
+let activeBrand = 'tech';
+const brandHooks = {
+  tech:  'Introdu URL-ul și apasă Rulează conversie',
+  bebe:  'Introdu URL-ul și apasă Rulează conversie',
+  moda:  'Introdu URL-ul și apasă Rulează conversie',
+  gen:   'Introdu URL-ul și apasă Rulează conversie',
+};
+const brandVoice = {tech:'Emil Neural', bebe:'Alina Neural', moda:'Alina Neural', gen:'Alina Neural'};
+const brandColor = {tech:'#608090', bebe:'#906080', moda:'#908060', gen:'var(--al-shine)'};
+
+function selBrand(el, brand, color, voice) {
+  document.querySelectorAll('.brand-opt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  activeBrand = brand;
+  document.getElementById('tk-hook').textContent = 'Brand selectat: ' + el.querySelector('.brand-opt-name').textContent;
+  document.getElementById('tk-cta').textContent = 'Introdu URL-ul și rulează';
+  document.getElementById('tk-info').textContent = 'Voce: ' + voice;
+}
+
+function ruleaza() {
+  const url = document.getElementById('url-field').value.trim();
+  if(!url) { document.getElementById('url-field').focus(); return; }
+  const card = document.getElementById('prog-card');
+  card.style.display = 'block';
+  const scs = ['sc1','sc2','sc3','sc4'];
+  const lbls = ['Scraping URL...','Generez scriptul cu Ollama...','Sintetizez vocea cu Edge TTS...','Renderizez video-ul...'];
+  scs.forEach(id => { const el = document.getElementById(id); el.className='sc sc-wait'; el.textContent=id.replace('sc',''); });
+  document.getElementById('prog-fill').style.width = '0%';
+  document.getElementById('prog-lbl').style.color = 'var(--al-pale)';
+  document.getElementById('prog-lbl').textContent = 'Pregătit...';
+  let step = 0;
+  const iv = setInterval(() => {
+    if(step > 0){ const p = document.getElementById(scs[step-1]); p.className='sc sc-done'; p.textContent='✓'; }
+    if(step < 4){
+      document.getElementById(scs[step]).className='sc sc-active';
+      document.getElementById('prog-fill').style.width = ((step+1)*25)+'%';
+      document.getElementById('prog-lbl').textContent = lbls[step];
+      step++;
+    } else {
+      clearInterval(iv);
+      document.getElementById('prog-lbl').textContent = '✓ Video generat! Verifică folderul output/';
+      document.getElementById('prog-lbl').style.color = 'var(--success)';
+      document.getElementById('tk-hook').textContent = 'Video generat cu succes!';
+      document.getElementById('tk-cta').textContent = 'Verifică folderul output/';
+    }
+  }, 1100);
+}
+</script>
+
+
+</body></html>
